@@ -6611,9 +6611,17 @@ PrefabInstance:
     m_TransformParent: {fileID: 0}
     m_Modifications:
     - target: {fileID: 2344772594487884268, guid: ad3aceaea97b6c04384a06d58f69fa00, type: 3}
+      propertyPath: runStartup
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2344772594487884268, guid: ad3aceaea97b6c04384a06d58f69fa00, type: 3}
       propertyPath: environmentParent
       value: 
       objectReference: {fileID: 1367946155}
+    - target: {fileID: 3094100085843615846, guid: ad3aceaea97b6c04384a06d58f69fa00, type: 3}
+      propertyPath: m_AllowXRRendering
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3876851807879711060, guid: ad3aceaea97b6c04384a06d58f69fa00, type: 3}
       propertyPath: m_Name
       value: Central Dogma
@@ -6656,6 +6664,18 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4670453300021783974, guid: ad3aceaea97b6c04384a06d58f69fa00, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8737013957663061616, guid: ad3aceaea97b6c04384a06d58f69fa00, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8737013957663061616, guid: ad3aceaea97b6c04384a06d58f69fa00, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8737013957663061616, guid: ad3aceaea97b6c04384a06d58f69fa00, type: 3}
+      propertyPath: m_LocalPosition.z
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
