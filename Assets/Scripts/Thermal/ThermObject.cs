@@ -54,6 +54,11 @@ public class ThermObject : MonoBehaviour
         temperatureDelta += deltaTemp;
     }
 
+    public void ResetTempDelta()
+    {
+        lastTemperatureDelta = temperatureDelta;
+        temperatureDelta = 0;
+    }
     public virtual void UpdateTemperature()
     {
         if (actAsHeatSource) {
@@ -64,8 +69,17 @@ public class ThermObject : MonoBehaviour
         {
             temperature += temperatureDelta;
         }
-        lastTemperatureDelta = temperatureDelta;
-        temperatureDelta = 0;
+        
+    }
+
+    protected virtual void OnThermalEdgeCreated(ThermObject other)
+    {
+        //Debug.Log($"{name}: Thermal edge created with {other.name}");
+    }
+
+    protected virtual void OnThermalEdgeRemoved(ThermObject other)
+    {
+        //Debug.Log($"{name}: Thermal edge removed with {other.name}");
     }
 
     private void OnCollisionEnter(Collision collision)
@@ -76,6 +90,7 @@ public class ThermObject : MonoBehaviour
             bool added = ThermResolver.Instance().graph.AddEdge(this, other);
             if (added)
             {
+                OnThermalEdgeCreated(other);
                 Debug.Log("Added edge between " + this.name + " and " + other.name);
             }
         }
@@ -89,6 +104,7 @@ public class ThermObject : MonoBehaviour
             bool removed = ThermResolver.Instance().graph.RemoveEdge(this, other);
             if (removed)
             {
+                OnThermalEdgeRemoved(other);
                 Debug.Log("Removed edge between " + this.name + " and " + other.name);
             }
         }
@@ -99,7 +115,7 @@ public class ThermObject : MonoBehaviour
         if (thermObject != null)
         {
             ThermResolver.Instance().graph.AddEdge(this, thermObject);
-            Debug.Log("Hand edge added");
+            //Debug.Log("Hand edge added");
         }
     }
 
@@ -109,7 +125,7 @@ public class ThermObject : MonoBehaviour
         if (thermObject != null)
         {
             ThermResolver.Instance().graph.RemoveEdge(this, thermObject);
-            Debug.Log("hand edge removed");
+            //Debug.Log("hand edge removed");
         }
     }
 

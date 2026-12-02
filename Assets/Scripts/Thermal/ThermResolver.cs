@@ -29,7 +29,7 @@ public class ThermResolver : MonoBehaviour
     void FixedUpdate()
     {
         if (freeze) return;
-
+        ResetTempDeltas();
         ResolveEdges();
         UpdateThermObjects();
     }
@@ -93,7 +93,13 @@ public class ThermResolver : MonoBehaviour
 
     //    return result;
     //}
-
+    public void ResetTempDeltas()
+    {
+        foreach(ThermObject obj in graph.thermObjects)
+        {
+            obj.ResetTempDelta();
+        }
+    }
     public void ResolveEdges()
     {
         ThermEdge[] edges = graph.edges.ToArray();

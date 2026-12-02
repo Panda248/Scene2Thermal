@@ -1,5 +1,3 @@
-using System.Collections.Generic;
-using Unity.Collections;
 using UnityEngine;
 
 public class HandThermObject : ThermObject
@@ -8,6 +6,10 @@ public class HandThermObject : ThermObject
     public bool enableAmbientHeating;
     public float mappedTemperature { get; private set; }
     public static float minDistance = 5f;
+    public static float celsiusPerSecond = 1f;
+    private float rampDuration, peakTemp;
+    public bool sendRamp = false;
+    public float rampRate {get; private set; }
 
     public float range = 24f;
     public float squish = 1.3f;
@@ -15,7 +17,7 @@ public class HandThermObject : ThermObject
     public void OnValidate()
     {
         conductivity = 0.3f;
-        mass = 1f;
+        //mass = 1f;
         specificHeat = 4.814f;
     }
     public float CalulateWeightedTemperatureDelta()
@@ -55,26 +57,56 @@ public class HandThermObject : ThermObject
         MapDelta();
     }
 
+    private void Update()
+    {
+        if (rampDuration > 0)
+        {
+            rampDuration -= Time.deltaTime;
+        }
+    }
+    protected override void OnThermalEdgeCreated(ThermObject other)
+    {
+
+    }
+    public void SetTargetFunction()
+    {
+
+    }
 
     public void MapDelta()
     {
-        float x = lastTemperatureDelta / Time.fixedDeltaTime;
+        float newDelta = temperatureDelta / Time.fixedDeltaTime;
         //float mappedDelta = Mathf.Sign(lastTemperatureDelta) * (-(numerator / (x - xOffset)) + yOffset);
 
         //V2 Sigmoid (a / (1 + e^-(bx))) - a/2
         // a  = range, b = 1 / period or horizontal squish
 
-        float mappedDelta = (range / (1 + Mathf.Exp(-squish * x))) - (range * 0.5f);
+        float mappedDelta = (range / (1 + Mathf.Exp(-squish * newDelta))) - (range * 0.5f);
         //Debug.Log("X: " + x);
         //Debug.Log($"mappedDelta: {mappedDelta}");
         // V1 linear map 
         //float mappedDelta = Mathf.Clamp(lastTemperatureDelta / Time.fixedDeltaTime, -10f, 10f) * 1.2f;
-        mappedTemperature = mappedDelta + 27f;
+
+        float newMappedTemperature = mappedDelta + 32f;
+        if ((Mathf.Sign(temperatureDelta) != 0 && Mathf.Sign(lastTemperatureDelta) == -Mathf.Sign(temperatureDelta)) || 
+            Mathf.Abs(temperatureDelta) > Mathf.Abs(lastTemperatureDelta))
+        {
+            rampDuration = Mathf.Abs(newMappedTemperature - mappedTemperature) / celsiusPerSecond;
+            Debug.Log($"lastDelta: {lastTemperatureDelta} curDelta: {temperatureDelta}");
+            Debug.Log($"lastMapped: {mappedTemperature} newMapped: {newMappedTemperature}");
+            Debug.Log($"Holding for {rampDuration} seconds");
+            mappedTemperature = newMappedTemperature;
+
+        }
+        else if(rampDuration <= 0)
+        {
+            mappedTemperature = mappedDelta + 32f;
+        }
     }
 
     public float GetData()
     {
-        MapDelta();
+        //MapDelta();
         return mappedTemperature;
         //return lastTemperatureDelta * 1000.0f;
     }
